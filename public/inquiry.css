@@ -36,7 +36,6 @@ html:has(.qt-dialog[open]){overflow:hidden}
 .qt-enterprise ul{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1160px;margin:32px auto 0;padding:0}
 .qt-enterprise li{display:grid;place-content:center;background:#fffaf2;border:1px solid #eddbbc;border-radius:10px;min-height:106px}
 .qt-enterprise b{font:700 clamp(21px,2vw,29px)/1.2 Arial,sans-serif;color:var(--ink);letter-spacing:-.7px}
-.qt-enterprise small{color:#796246;margin-top:8px;font-size:13px}
 .qt-contact{position:fixed;bottom:24px;right:16px;display:grid;gap:9px;z-index:1200;font:500 14px/1.25 Lexend,sans-serif}
 .qt-contact a{display:flex;align-items:center;justify-content:center;position:relative;color:white;text-decoration:none}
 .qt-contact b{display:grid;place-items:center;width:46px;height:46px;border:2px solid #fff6db;border-radius:50%;background:#861618;box-shadow:0 3px 12px #34050038;position:relative}
