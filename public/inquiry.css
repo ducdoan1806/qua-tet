@@ -66,11 +66,8 @@ body .x-element p.x-text a:is([href^="tel:"],[href^="mailto:"],[href*="google.co
  #SECTION-f6f52sy7{display:flex!important;flex-direction:column!important;height:auto!important;padding:42px 20px 28px!important;gap:24px!important}
  #CONTAINER-yscc8xfx{display:flex!important;flex-direction:column!important;height:auto!important;width:100%!important;gap:28px!important}
  #CONTAINER-yscc8xfx>container{width:100%!important;height:auto!important}
- #RECT-jwyeciyo,#TEXT-chi589jq{width:100%!important;height:auto!important}
- #RECT-jwyeciyo{height:1px!important}
 }
 @media(max-width:760px){
- #TEXT-chi589jq{padding-right:42px}
  .qt-contact :is(a,button.qt-open-form):is(:hover,:focus-visible) span{display:none}
 }
 .qt-enterprise li{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;padding:16px 8px}
@@ -83,4 +80,8 @@ body .x-element p.x-text a:is([href^="tel:"],[href^="mailto:"],[href*="google.co
   .qt-enterprise ul{margin-right:34px}
   .qt-enterprise li img{width:100%}
   .qt-enterprise li{min-width:0}
+}
+
+@media(min-width:761px){
+ #SECTION-f6f52sy7{grid-template-rows:32px auto 32px!important;row-gap:12px!important;height:auto!important}
 }
