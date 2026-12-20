@@ -1,0 +1,30 @@
+button.qt-support {cursor:pointer;display:grid;place-items:center;color:#e7bd72;background:none;border:none;padding:0}
+button.qt-support svg {width:100%;height:100%;max-width:30px;max-height:30px}
+button.qt-support:hover{color:#fff}
+button.qt-request {display:block; width:100%; padding:11px 8px;border:none;border-radius:6px;background:#641312;color:#fff;cursor:pointer;font:500 15px/1.35 Lexend,sans-serif}
+button.qt-request:hover{background:#891815}
+button.qt-request:disabled{cursor:progress;opacity:.7}
+.qt-card button.qt-request{margin-top:12px}
+.qt-detail button.qt-main-request{margin:24px 0;padding:16px 10px}
+.qt-info p.qt-price-caption{margin:18px 0 0;color:#75463b;font-size:14px}
+.qt-detail .qt-prices{margin-top:5px}
+dialog.qt-dialog{position:fixed;inset:0;box-sizing:border-box;max-width:min(480px,94vw);width:100%;max-height:92vh;max-height:92dvh;overflow:auto;margin:auto;border:0;border-radius:18px;background:#fffdf9;color:#501512;padding:32px;font:15px/1.5 "Be Vietnam Pro",sans-serif;box-shadow:0 20px 90px #30000040;overscroll-behavior:contain}
+.qt-dialog::backdrop{background:#2b0a09a8}
+html:has(.qt-dialog[open]){overflow:hidden}
+.qt-dialog [hidden], .qt-dialog:not([open]),.qt-error:empty,.qt-form-error:empty{display:none!important}
+.qt-dialog .qt-close{position:absolute;top:9px;right:10px;padding:0;border:none;background:none;color:#721512;cursor:pointer;font:28px/40px sans-serif;width:40px}
+.qt-dialog .qt-brand{color:#976020;letter-spacing:.17em;font:600 12px Lexend,sans-serif}
+.qt-dialog h2{font:700 36px/1.15 "Cormorant Garamond",Georgia,serif;margin:6px 0 12px;color:#791213}
+.qt-dialog .qt-model{border-left:3px solid #d8ac63;padding:10px 13px;background:#fbf0df;color:#612018;border-radius:0 5px 5px 0;font-size:14px}
+.qt-dialog label{display:block;font-size:14px;font-weight:500;margin:12px 0}
+.qt-dialog small{font-size:13px;font-weight:400;color:#785954}
+.qt-dialog input:not([type=hidden]),.qt-dialog textarea{display:block;box-sizing:border-box;width:100%;border:1px solid #d7bfae;background:white;border-radius:7px;margin:5px 0;padding:10px 12px;resize:vertical;color:#341713;font:400 16px/1.4 "Be Vietnam Pro",sans-serif}
+.qt-dialog :focus-visible,.qt-request:focus-visible{outline:2px solid #b4772a;outline-offset:2px}
+.qt-dialog .qt-consent,.qt-dialog .qt-error{font-size:13px;color:#734b3b;margin:12px 0}
+.qt-dialog .qt-error{color:#ab1010}
+.qt-dialog .qt-confirm p{color:#562c21;margin-bottom:22px}
+.qt-form-error{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#650f10;color:white;font:15px/1.5 Lexend,sans-serif;padding:14px 18px;border-radius:8px;width:max-content;max-width:94vw;z-index:9999999}
+@media(max-width:600px){dialog.qt-dialog{padding:23px 18px}.qt-dialog h2{font-size:31px}.qt-card button.qt-request{font-size:13px}}
+#GOOGLEMAP-b9d19xyk, #GOOGLEMAP-b9d19xyk iframe{max-width:100%!important}
+@media(max-width:1300px){#GOOGLEMAP-b9d19xyk{left:0!important;width:100%!important}}
+#SECTION-32nnq6nn{grid-template-columns:1fr min(100%,1300px) 1fr!important;overflow:hidden}
