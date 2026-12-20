@@ -63,7 +63,7 @@
     const button = event.target.closest('[data-inquiry]');
     if (!button) return;
     event.preventDefault();
-    const variant = size && button.closest('.qt-detail') ? size.selectedOptions[0].text : '';
+    const variant = size && (button.closest('.qt-detail') || button.classList.contains('qt-open-form')) ? size.selectedOptions[0].text : '';
     const name = button.dataset.model || '';
     form.reset();
     form.hidden = false;
@@ -133,4 +133,28 @@
       submit.textContent=label;
     }
   },true);
+})();
+
+// Quick contact links on all pages.
+(() => {
+  const dock = document.createElement('nav');
+  dock.className = 'qt-contact';
+  dock.setAttribute('aria-label', 'Liên hệ nhanh');
+  const phone = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2a12 12 0 0 0 3.6.6c.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.3 1.1z"/></svg>';
+  dock.innerHTML = `
+    <a href="https://www.facebook.com/lariagift" target="_blank" rel="noopener noreferrer" aria-label="Nhắn tin Facebook"><b>f</b><span>Facebook</span></a>
+    <a href="https://zalo.me/0399898086" target="_blank" rel="noopener noreferrer" aria-label="Nhắn tin Zalo"><b>Zalo</b><span>Zalo</span></a>
+    <a href="tel:0399898086" aria-label="Gọi 0399 898 086"><b>${phone}<sup>1</sup></b><span>0399 898 086</span></a>
+    <a href="tel:0965589259" aria-label="Gọi 0965 589 259"><b>${phone}<sup>2</sup></b><span>0965 589 259</span></a>`;
+  const item = document.querySelector('.qt-main-request');
+  const open = document.createElement('button');
+  open.type = 'button';
+  open.className = 'qt-open-form';
+  open.setAttribute('aria-label','Mở form tư vấn');
+  open.setAttribute('aria-haspopup','dialog');
+  open.dataset.inquiry = item?.dataset.inquiry || '';
+  open.dataset.model = item?.dataset.model || '';
+  open.innerHTML = '<b><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 4h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM9 2h6v4H9zM8 11h8M8 15h8M8 19h4"/></svg></b><span>Nhận tư vấn</span>';
+  dock.prepend(open);
+  document.body.append(dock);
 })();
