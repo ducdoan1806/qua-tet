@@ -158,3 +158,18 @@
   dock.prepend(open);
   document.body.append(dock);
 })();
+
+// Only load suggested products when the search panel is opened.
+(() => {
+  function prepareSearch(event) {
+    if (!event.target.closest('#MENU-ITEM-9afwptyw,#RECT-1jprhmgi,input-search')) return;
+    for (const img of document.querySelectorAll('img[data-qt-src]')) {
+      img.src = img.dataset.qtSrc;
+      delete img.dataset.qtSrc;
+    }
+    document.removeEventListener('click',prepareSearch,true);
+    document.removeEventListener('focusin',prepareSearch,true);
+  }
+  document.addEventListener('click',prepareSearch,true);
+  document.addEventListener('focusin',prepareSearch,true);
+})();

@@ -4,6 +4,7 @@ import re
 import sys
 import threading
 import leads
+import seo
 import unicodedata
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -57,6 +58,7 @@ def listing(query, group='all', page=1, limit=9, slider=False):
     templates = slides if slider else cards
     body = ''.join(re.sub('data-index="[0-9]+"',f'data-index="{i}"',templates[key])
                    for i,key in enumerate(keys,start+1))
+    body = seo.images(body)
     empty = '' if ids else '<div class="empty-layout-product">Không tìm thấy sản phẩm</div>'
     controls = ''
     if not slider:
@@ -72,6 +74,9 @@ def listing(query, group='all', page=1, limit=9, slider=False):
     return {'data':{'count':len(ids),'products':[products[k] for k in keys]}, 'dom':dom}
 
 def render_page(route, params):
+    return seo.render(render_content(route,params).decode(),route,products,groups).encode()
+
+def render_content(route, params):
     content = (WEB / route.lstrip('/') / 'index.html').read_bytes()
     if not (route == '/search' or route.startswith('/categories/')):
         return content
