@@ -74,3 +74,14 @@ body .x-element p.x-text a:is([href^="tel:"],[href^="mailto:"],[href*="google.co
  #TEXT-chi589jq{padding-right:42px}
  .qt-contact :is(a,button.qt-open-form):is(:hover,:focus-visible) span{display:none}
 }
+.qt-enterprise li{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;padding:16px 8px}
+.qt-enterprise li img{width:min(85%,240px);height:clamp(38px,4.3vw,56px);object-fit:contain;display:block}
+.qt-enterprise img[alt="BIDV"]{max-width:125px}
+.qt-enterprise img[alt="Vietcombank"]{max-width:170px}
+.qt-enterprise img[alt="Manulife"]{max-width:190px}
+
+@media(max-width:760px){
+  .qt-enterprise ul{margin-right:34px}
+  .qt-enterprise li img{width:100%}
+  .qt-enterprise li{min-width:0}
+}
